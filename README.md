@@ -8,11 +8,12 @@ Real-time weather dashboard built with **TanStack Start**, **React 18**, **TypeS
 ---
 
 ## Screenshots
-
+- Desktop:
 <img width="2560" height="1600" alt="Atmosphere Desktop View 1" src="https://github.com/user-attachments/assets/837edf5f-aba1-4df3-8e7a-2abf1843407c" />
 <img width="2560" height="1600" alt="Atmosphere Desktop View 2" src="https://github.com/user-attachments/assets/51d77189-d4cc-4ea2-ac9d-8b1bf170071f" />
 <img width="2560" height="1600" alt="Atmosphere Desktop View 3" src="https://github.com/user-attachments/assets/fbf397a0-2a82-4564-90f7-ea56e92217ff" />
 
+- Mobile:
 <table>
   <tr>
     <td width="33.33%"><img width="100%" alt="Mobile View 1" src="https://github.com/user-attachments/assets/586fc4f1-70f8-40d5-a187-1c6278eb4aa7" /></td>
