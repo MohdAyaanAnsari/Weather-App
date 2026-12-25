@@ -1,14 +1,17 @@
-# 🌤️ Atmosphere — Weather Dashboard
+# Atmosphere — Weather Dashboard
 
-A cinematic, real-time weather dashboard built with **TanStack Start**, **React**, and **Tailwind CSS**. Fetches live weather data via the [WeatherAPI](https://www.weatherapi.com/) and presents it in a premium glassmorphism UI with animated icons, hourly/weekly forecasts, air quality metrics, and multi-city lookup.
+Real-time weather dashboard built with **TanStack Start**, **React 18**, **TypeScript**, and **Tailwind CSS v3**. Fetches live forecast and air quality data via [WeatherAPI](https://www.weatherapi.com/) and renders it inside a dark glassmorphism UI with auto-geolocation, a 24-hour timeline, 7-day forecasts, and multi-city search.
+
+- **Live Demo:** `https://atmos.appwrite.network`
+- **Repository:** `https://github.com/MohdAyaanAnsari/Weather-App`
+
 ---
 
-## 📸 Screenshots
+## Screenshots
 
-<img width="2560" height="1600" alt="localhost_3000_(Nest Hub Max)" src="https://github.com/user-attachments/assets/837edf5f-aba1-4df3-8e7a-2abf1843407c" />
-<img width="2560" height="1600" alt="localhost_3000_(Nest Hub Max) (2)" src="https://github.com/user-attachments/assets/51d77189-d4cc-4ea2-ac9d-8b1bf170071f" />
-
-<img width="2560" height="1600" alt="localhost_3000_(Nest Hub Max) (1)" src="https://github.com/user-attachments/assets/fbf397a0-2a82-4564-90f7-ea56e92217ff" />
+<img width="2560" height="1600" alt="Atmosphere Desktop View 1" src="https://github.com/user-attachments/assets/837edf5f-aba1-4df3-8e7a-2abf1843407c" />
+<img width="2560" height="1600" alt="Atmosphere Desktop View 2" src="https://github.com/user-attachments/assets/51d77189-d4cc-4ea2-ac9d-8b1bf170071f" />
+<img width="2560" height="1600" alt="Atmosphere Desktop View 3" src="https://github.com/user-attachments/assets/fbf397a0-2a82-4564-90f7-ea56e92217ff" />
 
 <table>
   <tr>
@@ -17,31 +20,52 @@ A cinematic, real-time weather dashboard built with **TanStack Start**, **React*
     <td width="33.33%"><img width="100%" alt="Mobile View 3" src="https://github.com/user-attachments/assets/d2e9123b-1d67-4aef-bee7-d92fdf70b771" /></td>
   </tr>
 </table>
+
 ---
 
-## ✨ Features
+## Architecture
 
-- **Auto-location detection** — Uses the browser Geolocation API to load weather for the user's current coordinates on first visit
+```text
+Browser Geolocation / City Search
+               │
+               ▼
+  TanStack Start Route (src/routes/index.tsx)
+               │
+               ▼
+   Axios Client (src/api/weather.ts)
+               │
+               ▼
+  WeatherAPI (/v1/forecast.json, 7d + AQI)
+               │
+               ▼
+  Dashboard + Left/Right Drawers (Metrics & Locations)
+```
+
+---
+
+## Features
+
+- **Auto-location detection** — Uses the browser Geolocation API to load weather for current coordinates on first visit
 - **Current conditions** — Temperature, feels-like, wind speed, humidity, visibility, and UV index
 - **24-hour timeline** — Scrollable hourly forecast with precipitation chance indicators
 - **7-day forecast** — Daily high/low with animated condition icons
-- **Left Sidebar — Metrics Drawer**
-  - Air Quality Index (US-EPA scale) with PM2.5, PM10, O₃ readings
+- **Left Sidebar (Metrics Drawer)**
+  - Air Quality Index (US-EPA scale) with PM2.5, PM10, and O₃ readings
   - UV Index gauge
   - Sunrise & sunset with arc visualisation
   - Wind compass with live bearing
   - Precipitation and humidity panel
-- **Right Sidebar — Locations Drawer**
+- **Right Sidebar (Locations Drawer)**
   - Pinned city cards auto-loaded on open (Bengaluru, Chennai, Delhi by default)
   - Live city search with Enter-key or button submit
 - **Glassmorphism design** — Deep-space dark theme with ambient bloom gradients, backdrop blur, and smooth drawer transitions
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology |
-|---|---|
+| :--- | :--- |
 | Framework | [TanStack Start](https://tanstack.com/start) (file-based SSR routing) |
 | UI | React 18 + TypeScript |
 | Styling | Tailwind CSS v3 |
@@ -51,25 +75,25 @@ A cinematic, real-time weather dashboard built with **TanStack Start**, **React*
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
-```
+```text
 src/
 ├── api/
 │   └── weather.ts          # WeatherAPI fetch helper (forecast + AQI)
 ├── components/
-│   ├── hero.tsx             # Main WeatherDashboard component
-│   ├── LeftSidebar.tsx      # Metrics drawer (AQI, UV, wind, etc.)
-│   └── RightSidebar.tsx     # Locations drawer (search + pinned cities)
+│   ├── hero.tsx            # Main WeatherDashboard component
+│   ├── LeftSidebar.tsx     # Metrics drawer (AQI, UV, wind, etc.)
+│   └── RightSidebar.tsx    # Locations drawer (search + pinned cities)
 └── routes/
-    ├── __root.tsx           # TanStack root shell with theme init script
-    ├── index.tsx            # Home route — geolocation + data fetching
-    └── about.tsx            # About page
+    ├── __root.tsx          # TanStack root shell with theme init script
+    ├── index.tsx           # Home route — geolocation + data fetching
+    └── about.tsx           # About page
 ```
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -79,25 +103,23 @@ src/
 ### Installation
 
 ```bash
-git clone https://github.com/your-username/atmosphere.git
-cd atmosphere
+git clone https://github.com/MohdAyaanAnsari/Weather-App.git
+cd Weather-App
 npm install
 ```
 
 ### Configuration
 
-Open `src/api/weather.ts` and replace the API key, or set it via an environment variable:
-
-```ts
-// src/api/weather.ts
-const API_KEY = process.env.WEATHER_API_KEY ?? "your_api_key_here";
-```
-
-> ⚠️ **Never commit a real API key to source control.** Move the key to a `.env` file and add `.env` to `.gitignore`.
+Create a `.env` file in the project root (never commit real keys):
 
 ```env
-# .env
 WEATHER_API_KEY=your_api_key_here
+```
+
+Reference it in `src/api/weather.ts`:
+
+```ts
+const API_KEY = process.env.WEATHER_API_KEY ?? "your_api_key_here";
 ```
 
 ### Development
@@ -106,7 +128,7 @@ WEATHER_API_KEY=your_api_key_here
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Grant location permission when prompted — the dashboard will auto-load weather for your coordinates.
+Open [http://localhost:3000](http://localhost:3000) and allow location access to auto-load your local forecast.
 
 ### Production Build
 
@@ -117,11 +139,11 @@ npm run start
 
 ---
 
-## 🔑 API Reference
+## API Reference
 
 All weather data is sourced from the [WeatherAPI Forecast endpoint](https://www.weatherapi.com/docs/):
 
-```
+```text
 GET https://api.weatherapi.com/v1/forecast.json
   ?key=YOUR_KEY
   &q={city | lat,lon}
@@ -131,11 +153,8 @@ GET https://api.weatherapi.com/v1/forecast.json
 
 Response fields used:
 
-- `location` — name, country, localtime
-- `current` — temp_c, feelslike_c, humidity, wind_kph, wind_dir, wind_degree, vis_km, uv, precip_mm, condition, air_quality
-- `forecast.forecastday[].hour[]` — hourly temp and precipitation chance
+- `location` — `name`, `country`, `localtime`
+- `current` — `temp_c`, `feelslike_c`, `humidity`, `wind_kph`, `wind_dir`, `wind_degree`, `vis_km`, `uv`, `precip_mm`, `condition`, `air_quality`
+- `forecast.forecastday[].hour[]` — hourly temperature and precipitation chance
 - `forecast.forecastday[].day` — daily high/low and condition
 - `forecast.forecastday[0].astro` — sunrise and sunset times
-
----
-
